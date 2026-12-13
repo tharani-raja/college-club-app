@@ -23,6 +23,12 @@ public class JwtFilter extends OncePerRequestFilter {
         this.userDetailsService = userDetailsService;
     }
 
+      @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return "/api/health".equals(request.getServletPath());
+    }
+
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
